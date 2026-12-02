@@ -11,6 +11,8 @@ Windows TUI ── 固定主机公钥的 SSH ──► 云端转发控制和实�
 
 ## 从哪里开始
 
+首次获取项目可从 [GitHub Releases](https://github.com/sunm09098-maker/ml/releases) 下载版本源码。各版本的变更见 [更新记录](CHANGELOG.md)。
+
 | 你想做的事 | 入口 |
 | --- | --- |
 | 第一次搭建两端、填写配置或接入现有部署 | [部署指南](docs/deployment.md) |
@@ -26,7 +28,7 @@ Windows TUI ── 固定主机公钥的 SSH ──► 云端转发控制和实�
 - `windows/` 准备新节点的权限和防火墙。运行中的 Daemon 和游戏使用临时低权限账号。
 - `cloud/` 提供 systemd 服务、Caddy、nftables、按需转发器配置和只接受四种实例操作的 Node.js 客户端。
 - `wireguard/` 提供两端及可选私网玩家的配置模板。`game/` 提供新世界的服务端参数。
-- `tests/` 提供离线自检。在项目根目录运行 `powershell -NoProfile -File .\tests\verify.ps1`，需要 Node.js。
+- `tests/` 提供离线自检。在 Windows 项目根目录运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\verify.ps1`，需要 Node.js 24。GitHub Actions 在推送和拉取请求时运行同一套检查。
 
 这是现有双机部署的可配置源码。发布内容不含第三方二进制、私钥、玩家记录、模组或世界。支持普通玩家公网直连及可选的私网接入。公网直连使用 TCP 代理，游戏端会看到代理的隧道地址；按 IP 封禁可能影响所有公网玩家。
 
