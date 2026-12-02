@@ -1,0 +1,8 @@
+[Interface]
+Address = 10.77.20.1/24
+ListenPort = 51821
+PrivateKey = REPLACE_WITH_CLOUD_GAME_PRIVATE_KEY
+
+[Peer]
+PublicKey = REPLACE_WITH_WINDOWS_GAME_PUBLIC_KEY
+AllowedIPs = 10.77.20.2/32

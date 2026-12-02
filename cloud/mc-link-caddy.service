@@ -1,0 +1,25 @@
+[Unit]
+Description=MCLink private Caddy HTTPS and WebSocket proxy
+Requires=wg-quick@mc-mgmt.service
+After=network-online.target wg-quick@mc-mgmt.service mc-link-web.service
+
+[Service]
+User=mc-caddy
+Group=mc-caddy
+Environment=HOME=/var/lib/mc-link-panel/caddy
+Environment=XDG_DATA_HOME=/var/lib/mc-link-panel/caddy
+Environment=XDG_CONFIG_HOME=/var/lib/mc-link-panel/caddy
+ExecStart=/opt/mc-link-panel/bin/caddy run --config /etc/mc-link-panel/Caddyfile --adapter caddyfile
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/mc-link-panel/caddy
+UMask=0077
+Restart=on-failure
+RestartSec=4
+
+[Install]
+WantedBy=multi-user.target

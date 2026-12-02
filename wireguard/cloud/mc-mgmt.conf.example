@@ -1,0 +1,8 @@
+[Interface]
+Address = 10.77.10.1/24
+ListenPort = 51820
+PrivateKey = REPLACE_WITH_CLOUD_MGMT_PRIVATE_KEY
+
+[Peer]
+PublicKey = REPLACE_WITH_WINDOWS_MGMT_PUBLIC_KEY
+AllowedIPs = 10.77.10.2/32

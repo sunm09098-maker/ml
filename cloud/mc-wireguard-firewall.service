@@ -1,0 +1,13 @@
+[Unit]
+Description=Firewall isolation for Minecraft WireGuard networks
+After=network-pre.target
+Before=wg-quick@mc-mgmt.service wg-quick@mc-game.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/nftables.d/mc-wireguard.nft
+ExecStop=/usr/sbin/nft delete table inet mc_wireguard
+
+[Install]
+WantedBy=multi-user.target

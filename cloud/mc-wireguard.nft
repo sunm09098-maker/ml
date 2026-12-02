@@ -1,0 +1,21 @@
+table inet mc_wireguard {
+  chain input {
+    type filter hook input priority 5; policy accept;
+    iifname "mc-mgmt" ct state established,related accept
+    iifname "mc-mgmt" ip saddr 10.77.10.0/24 ip daddr 10.77.10.1 ip protocol icmp accept
+    iifname "mc-mgmt" ip saddr 10.77.10.0/24 ip daddr 10.77.10.1 tcp dport { 22, 443 } accept
+    iifname "mc-mgmt" drop
+    iifname "mc-game" ip saddr 10.77.20.2 ip daddr 10.77.20.1 ip protocol icmp accept
+    iifname "mc-game" ip saddr 10.77.20.2 ip daddr 10.77.20.1 tcp sport 25565 ct state established counter accept comment "mc-public-relay"
+    iifname "mc-game" drop
+  }
+  chain forward {
+    type filter hook forward priority 5; policy accept;
+    iifname "mc-mgmt" drop
+    oifname "mc-mgmt" drop
+    iifname "mc-game" oifname "mc-game" ip saddr 10.77.20.101-10.77.20.254 ip daddr 10.77.20.2 tcp dport 25565 ct state { new, established } accept
+    iifname "mc-game" oifname "mc-game" ip saddr 10.77.20.2 ip daddr 10.77.20.101-10.77.20.254 tcp sport 25565 ct state established accept
+    iifname "mc-game" drop
+    oifname "mc-game" drop
+  }
+}

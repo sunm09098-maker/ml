@@ -1,0 +1,7 @@
+{
+  "publicHost": "203.0.113.10",
+  "sshUser": "ubuntu",
+  "sshPort": 22,
+  "sshIdentity": "%USERPROFILE%\\.ssh\\mclink_ed25519",
+  "instanceUuid": "00000000000000000000000000000000"
+}

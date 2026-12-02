@@ -1,0 +1,6 @@
+# Replace mclinkops with the SSH operator. Review and install using visudo.
+Cmnd_Alias MCLINK_RELAY = /usr/bin/systemctl start mc-link-public-game.socket, /usr/bin/systemctl stop mc-link-public-game.socket mc-link-public-game.service
+mclinkops ALL=(root) NOPASSWD: MCLINK_RELAY
+# The JS file, node binary and parent directories must be root-owned and operator-unwritable.
+# The helper validates both arguments. It controls instances available through this Daemon.
+mclinkops ALL=(mcsm-web) NOPASSWD: /opt/mc-link-panel/node/node /opt/mclinkpack/mc-tui-daemon.cjs *

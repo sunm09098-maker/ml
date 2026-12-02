@@ -1,0 +1,14 @@
+server-ip=10.77.20.2
+server-port=25565
+max-players=6
+online-mode=true
+white-list=true
+enforce-whitelist=true
+enable-rcon=false
+enable-query=false
+gamemode=survival
+difficulty=normal
+level-name=world
+level-seed=1521419492255597623
+view-distance=8
+simulation-distance=6

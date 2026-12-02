@@ -1,0 +1,14 @@
+[Unit]
+Description=Relay Minecraft Java TCP over WireGuard to Windows
+Requires=mc-link-public-game.socket
+After=wg-quick@mc-game.service
+
+[Service]
+ExecStart=/usr/lib/systemd/systemd-socket-proxyd --connections-max=48 --exit-idle-time=2min 10.77.20.2:25565
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_UNIX

@@ -1,0 +1,15 @@
+config.local.json
+mc-tui-known-hosts
+private/
+dist/
+*.pem
+*.key
+*.pfx
+*.conf
+*.wfw
+*.jar
+*.log
+.env
+world/
+node_modules/
+__pycache__/

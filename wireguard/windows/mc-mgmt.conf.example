@@ -1,0 +1,9 @@
+[Interface]
+Address = 10.77.10.2/32
+PrivateKey = REPLACE_WITH_WINDOWS_MGMT_PRIVATE_KEY
+
+[Peer]
+PublicKey = REPLACE_WITH_CLOUD_MGMT_PUBLIC_KEY
+Endpoint = 203.0.113.10:51820
+AllowedIPs = 10.77.10.0/24
+PersistentKeepalive = 25

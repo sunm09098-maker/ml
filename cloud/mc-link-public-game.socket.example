@@ -1,0 +1,13 @@
+[Unit]
+Description=Minecraft Java public TCP entrance
+Requires=mc-wireguard-firewall.service wg-quick@mc-game.service
+Wants=network-online.target
+After=network-online.target mc-wireguard-firewall.service
+
+[Socket]
+ListenStream=CLOUD_BIND_IPV4:25565
+Accept=no
+NoDelay=true
+
+[Install]
+WantedBy=sockets.target

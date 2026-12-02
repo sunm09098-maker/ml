@@ -1,0 +1,9 @@
+[Interface]
+Address = 10.77.20.2/32
+PrivateKey = REPLACE_WITH_WINDOWS_GAME_PRIVATE_KEY
+
+[Peer]
+PublicKey = REPLACE_WITH_CLOUD_GAME_PUBLIC_KEY
+Endpoint = 203.0.113.10:51821
+AllowedIPs = 10.77.20.0/24
+PersistentKeepalive = 25
